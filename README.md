@@ -70,6 +70,9 @@ Public endpoints operated by HazenNetworkSolutions:
 |---|---|
 | RPC | `https://atomone-testnet-rpc.hazennetworksolutions.com` |
 | REST API | `https://atomone-testnet-api.hazennetworksolutions.com` |
+| gRPC | `atomone-testnet-grpc.hazennetworksolutions.com:443` |
+| Seed | `9925b6c9cbd612af6b52685e9299996714a1473e@atomone-testnet-seed.hazennetworksolutions.com:44666` |
+| Peer | `1c4242d91a999194a41ee86cc31a0d2fd2847018@atomone-testnet-peer.hazennetworksolutions.com:44656` |
 | Explorer | https://explorer.hazennetworksolutions.com/atomone-testnet/ |
 | GitHub | https://github.com/atomone-hub/atomone |
 
@@ -318,15 +321,15 @@ sed -i -e "s/^indexer *=.*/indexer = \"null\"/" $HOME/.atomone/config/config.tom
 ## Step 10 — Configure Seeds and Peers
 
 ```bash
-SEEDS="6f6a3a908634b79b6fe7c4988efec2553f188234@atomone.test.seed.nodeshub.online:29956"
-PEERS="bddf062a8328bcc50e37f83448e770e2e385c72f@atomone-testnet-peer.itrocket.net:62656,9c2e0452539d913214048111afd4872ea2edd32f@65.108.206.118:61356,dd27a23e0adc98d6dc53802d95ce581b06723845@185.252.233.217:26656"
+SEEDS="9925b6c9cbd612af6b52685e9299996714a1473e@atomone-testnet-seed.hazennetworksolutions.com:44666,6f6a3a908634b79b6fe7c4988efec2553f188234@atomone.test.seed.nodeshub.online:29956"
+PEERS="1c4242d91a999194a41ee86cc31a0d2fd2847018@atomone-testnet-peer.hazennetworksolutions.com:44656,bddf062a8328bcc50e37f83448e770e2e385c72f@atomone-testnet-peer.itrocket.net:62656,9c2e0452539d913214048111afd4872ea2edd32f@65.108.206.118:61356,dd27a23e0adc98d6dc53802d95ce581b06723845@185.252.233.217:26656"
 
 sed -i -e "/^\[p2p\]/,/^\[/{s/^[[:space:]]*seeds *=.*/seeds = \"$SEEDS\"/}" \
        -e "/^\[p2p\]/,/^\[/{s/^[[:space:]]*persistent_peers *=.*/persistent_peers = \"$PEERS\"/}" \
        $HOME/.atomone/config/config.toml
 ```
 
-> Seeds and peers are taken from the [Cosmos Chain Registry](https://github.com/cosmos/chain-registry) and [atomone-hub/networks](https://github.com/atomone-hub/networks/tree/master/atomone-testnet-1).
+> The first seed and the first peer are run by HazenNetworkSolutions. The others are taken from the [Cosmos Chain Registry](https://github.com/cosmos/chain-registry) and [atomone-hub/networks](https://github.com/atomone-hub/networks/tree/master/atomone-testnet-1).
 
 ---
 
